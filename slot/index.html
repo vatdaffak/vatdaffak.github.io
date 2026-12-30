@@ -1091,6 +1091,7 @@ function maybeNote(chance) {
 
 // ---------- birthday mode: her very first game is scripted, once, then the normal odds take over ----------
 const BIRTHDAY = {
+  on: false,                                       // false = already given (Sep 2026): a new browser starts in the normal game. true = the first game is scripted again
   amount: 10000,                                   // credits the AceBank pays on the last scripted spin, whatever the bet
   startBets: 10,                                   // she starts with this many bets' worth of credit (10 x 18 = 180)
   title: "doom gunun kutlu olsun dolimmm 🎂🎉",   // "doom" is on purpose
@@ -1234,7 +1235,8 @@ for (const k of ['phoenix','dragon','turtle','koi','toad','wild','lion','scatter
   im.src = 'assets/' + k + '.png';
 }
 document.querySelectorAll('#nice .nl, #jpIntro .jm span').forEach(e => { e.innerHTML = LION; });
-if (FRESH) { S.betIdx = 0; S.balance = BIRTHDAY.startBets * BETS[0]; }
+if (!BIRTHDAY.on && !S.bdayDone) { S.bdayDone = true; S.betIdx = 0; S.balance = START; }
+else if (FRESH) { S.betIdx = 0; S.balance = BIRTHDAY.startBets * BETS[0]; }
 if (!S.bdayDone) S.betIdx = 0;
 hud(); controls(); setWin(0); msg('GOOD LUCK DOLY ♡');
 })();
